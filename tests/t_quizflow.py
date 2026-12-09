@@ -1,11 +1,15 @@
 import sys, json, time
 sys.path.insert(0, '.')
 from cdp import launch
+from gradedcodes import unlock
 import os
 APP_URL = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'fieldlab.html'))
 proc, c = launch(APP_URL, port=9339)
 def run_quiz(lid, mode, correct):
     c.js(f"NP_KIT.S.tab['{lid}']='quiz'; if(location.hash!=='#{lid}') location.hash='#{lid}'; else NP_KIT.render(); 1"); c.pump(0.4)
+    if mode == 'graded':
+        u = unlock(c, 'q', lid)
+        if u.startswith('locked'): return u
     ok = c.js(f"(function(){{var b=document.querySelector('[data-act=quizstart][data-mode={mode}]'); if(!b) return 'no start button: '+document.querySelector('#app').innerText.slice(300,700); b.click(); return 'ok';}})()")
     if ok != 'ok': return ok
     c.pump(0.4)

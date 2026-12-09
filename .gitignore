@@ -9,3 +9,5 @@ tests/chrome-profile*/
 __pycache__/
 drawing.png
 .it-tour-*
+# the teacher's graded-work codes for the tests (secret, never commit)
+tests/graded-codes.local.json

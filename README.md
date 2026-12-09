@@ -11,6 +11,12 @@ A self-contained, single-file web course for CompTIA Network+ (N10-009): five we
 | `it/make-it-copy.py` | Builds `it/fieldlab-it.html` from `fieldlab.html`. |
 | `tests/` | Headless-Chromium tests that click through the course. |
 
+## Graded work needs a teacher code
+
+Every graded quiz and graded lab is locked until the instructor gives the class its code (one code per lesson for the quiz and one for the lab). A student without the code sees a warning and is sent to the practice quiz, the practice run or the practice tests in Exam Prep, which stay open. The pop quizzes and final exam have their own codes.
+
+The instructor finds every code under **Teacher login → Instructor mode → Graded quiz & lab codes**, with a printable code sheet. The codes are kept in the page only as one-way hashes, so they cannot be read from the page source.
+
 ## Running it on It
 
 ```sh
@@ -39,6 +45,6 @@ python3 -I t_monkey.py     # random-clicks through every module looking for cras
 
 ## Known issues
 
-- Grade codes and retake codes are checked with values that are in the page source, so they can be forged.
+- Retake codes are checked with values that are in the page source, so they can be forged. (Week, exam, instructor and graded-work codes are hashed and cannot.)
 - Scores are stored in the student's browser (or It's storage) and can be edited.
 - Quiz and practice-exam answers are readable in the page source; only the sealed exams and unlock codes are protected.

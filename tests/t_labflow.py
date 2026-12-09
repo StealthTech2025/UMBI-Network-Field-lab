@@ -1,6 +1,7 @@
 import sys, json, time
 sys.path.insert(0, '.')
 from cdp import launch
+from gradedcodes import unlock
 import os
 APP_URL = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'fieldlab.html'))
 proc, c = launch(APP_URL, port=9340)
@@ -26,6 +27,8 @@ TYPE = r'''
 '''
 def lab(lid):
     c.js(f"NP_KIT.S.tab['{lid}']='lab'; if(location.hash!=='#{lid}') location.hash='#{lid}'; else NP_KIT.render(); 1"); c.pump(0.4)
+    u = unlock(c, 'l', lid)
+    if u.startswith('locked'): return u
     st = c.js("(function(){var b=document.querySelector('[data-act=labstart][data-mode=graded]'); if(!b) return 'no graded start'; b.click(); return 'ok'})()")
     if st != 'ok': return st
     c.pump(0.4)
